@@ -1,0 +1,27 @@
+type TelemetryPoint {
+  device_id: String!
+  temp_c: Float!
+  rssi: Int!
+  free_heap: Int!
+  ts: Int!
+}
+
+type LedCommandRecord {
+  thing_name: String!
+  command: String!
+  ts: Int!
+}
+
+type Query {
+  getTelemetryHistory(range: String!): [TelemetryPoint!]!
+  getLedHistory(limit: Int): [LedCommandRecord!]!
+}
+
+type Mutation {
+  logLedCommand(command: String!): LedCommandRecord!
+}
+
+schema {
+  query: Query
+  mutation: Mutation
+}

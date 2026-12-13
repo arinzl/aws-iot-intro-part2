@@ -1,0 +1,34 @@
+menu "AWS IoT Configuration"
+
+    config AWS_IOT_ENDPOINT
+        string "AWS IoT endpoint (from: aws iot describe-endpoint)"
+        default ""
+        help
+            The account-specific AWS IoT Core endpoint this device connects to.
+
+    config AWS_IOT_MQTT_PORT
+        int "MQTT port"
+        default 8883
+        help
+            8883 for standard TLS MQTT; use 443 only if ALPN is configured.
+
+    config AWS_IOT_MQTT_CLIENT_IDENTIFIER
+        string "MQTT client identifier (must match the Thing name)"
+        default "esp32_demo_thing"
+
+    config AWS_IOT_MQTT_NETWORK_BUFFER_SIZE
+        int "Size of the network buffer for MQTT packets"
+        range 1024 2048
+        default 1024
+
+    choice AWS_IOT_PKI_ACCESS_METHOD
+        prompt "Choose PKI credentials access method"
+        default AWS_IOT_USE_PLAIN_FLASH_STORAGE
+        help
+            Default is to embed the cert/key from main/certs/ directly in the binary.
+
+        config AWS_IOT_USE_PLAIN_FLASH_STORAGE
+            bool "Use flash storage (default)"
+    endchoice
+
+endmenu

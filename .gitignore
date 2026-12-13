@@ -1,0 +1,26 @@
+# --- Generated files containing real account-specific values ---
+# Regenerated locally (ESP-IDF) / by deploy_frontend.sh (CDK outputs) - never
+# commit these with real values filled in.
+esp32-c6-demo-project/sdkconfig
+infrastructure/frontend/config.js
+
+# Device certificates/private keys (see README.md step 1)
+esp32-c6-demo-project/main/certs/
+
+# --- macOS ---
+.DS_Store
+
+# --- Python / CDK ---
+__pycache__/
+*.pyc
+.venv/
+infrastructure/cdk.out/
+
+# --- Node / frontend build ---
+infrastructure/frontend/node_modules/
+infrastructure/frontend/dist/
+
+# --- ESP-IDF build output ---
+esp32-c6-demo-project/build/
+esp32-c6-demo-project/managed_components/
+esp32-c6-demo-project/dependencies.lock

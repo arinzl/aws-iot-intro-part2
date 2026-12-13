@@ -1,0 +1,15 @@
+{
+  "name": "esp32-c6-dashboard-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/app.js --bundle --format=iife --outfile=dist/bundle.js --platform=browser"
+  },
+  "dependencies": {
+    "aws-amplify": "^6.6.0",
+    "@aws-amplify/pubsub": "^6.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
